@@ -1,6 +1,5 @@
 # ag-psd
 
-[![Build Status](https://travis-ci.org/Agamnentzar/ag-psd.svg)](https://travis-ci.org/Agamnentzar/ag-psd)
 [![npm version](https://img.shields.io/npm/v/ag-psd)](https://www.npmjs.com/package/ag-psd)
 
 JavaScript library for reading and writing PSD files (Photoshop Document files)
@@ -20,6 +19,7 @@ Implemented according to [official documentation](https://www.adobe.com/devnet-a
 * Does not support some metadata fields
 * Does not support 3d effects
 * Does not support some new features from latest versions of Photoshop
+* Does not support all filters on smart layers (please report if you need a filter support added)
 * Text layers implementation is incomplete
   * Writing text layer with "vertical" orientation may result in broken PSD file
   * Does not support writing or reading predefined "Paragraph Styles" or "Character Styles"
@@ -33,6 +33,8 @@ npm install ag-psd
 ```
 
 ## Usage
+
+Description of the structure of Psd object used by `readPsd` and `writePsd` functions can be found in our [PSD Readme document](/README_PSD.md)
 
 ### Functions
 
@@ -161,23 +163,10 @@ Browser has to support `OffscreenCanvas` and `bitmaprenderer` context.
 importScripts('bundle.js');
 
 const createCanvas = (width, height) => {
-  const canvas = new OffscreenCanvas(width, height);
-  canvas.width = width;
-  canvas.height = height;
-  return canvas;
+  return new OffscreenCanvas(width, height);
 };
 
-const createCanvasFromData = (data) => {
-  const image = new Image();
-  image.src = 'data:image/jpeg;base64,' + agPsd.byteArrayToBase64(data);
-  const canvas = new OffscreenCanvas(image.width, image.height);
-  canvas.width = image.width;
-  canvas.height = image.height;
-  canvas.getContext('2d').drawImage(image, 0, 0);
-  return canvas;
-};
-
-agPsd.initializeCanvas(createCanvas, createCanvasFromData);
+agPsd.initializeCanvas(createCanvas);
 
 onmessage = message => {
   // skipping thumbnail and layer images here so we don't have to clear and convert them all
@@ -224,23 +213,10 @@ xhr.send();
 importScripts('bundle.js');
 
 const createCanvas = (width, height) => {
-  const canvas = new OffscreenCanvas(width, height);
-  canvas.width = width;
-  canvas.height = height;
-  return canvas;
+  return OffscreenCanvas(width, height);
 };
 
-const createCanvasFromData = (data) => {
-  const image = new Image();
-  image.src = 'data:image/jpeg;base64,' + agPsd.byteArrayToBase64(data);
-  const canvas = new OffscreenCanvas(image.width, image.height);
-  canvas.width = image.width;
-  canvas.height = image.height;
-  canvas.getContext('2d').drawImage(image, 0, 0);
-  return canvas;
-};
-
-agPsd.initializeCanvas(createCanvas, createCanvasFromData);
+agPsd.initializeCanvas(createCanvas);
 
 onmessage = message => {
   const psd = message.data.psd;
@@ -380,9 +356,11 @@ Below is a simple example of document structure returned from `readPsd`. You can
 }
 ```
 
-### Updating document without corrupting image data
+## Modifying documents
 
-If you read and write the same document, image data can get corrupted by automatic alpha channel pre-multiplication that happens when you load data into the canvas element. To avoid that use raw image data, set `useImageData` option to `true` in `ReadOptions`. You can also use `useRawThumbnail` option to preserve original thumbnail data.
+General approach with `ag-psd` to modifying documents is to read the document, apply the updates and write the document back.
+
+If you read and write the same document, image data can get corrupted by automatic alpha channel pre-multiplication that happens when you load data into the canvas element. To avoid that, use raw image data, set `useImageData` option to `true` in `ReadOptions`. You can also use `useRawThumbnail` option to avoid any changes to thumbnail image.
 
 ```js
 const psd = readPsd(inputBuffer, { useImageData: true });
@@ -391,6 +369,12 @@ const psd = readPsd(inputBuffer, { useImageData: true });
 
 const outuptBuffer = writePsd(psd); 
 ```
+
+Updating general properties that don't have visual impact on the canvas, like printing info or layer name will work correctly without any extra work.
+
+This library does NOT generate new composite canvas based on the layer data, so changing layer order, adding or removing layers or changing layer canvas data, or blending mode, or any other property that has visual impact on the canvas will cause the composite image and thumbnail to not be valid anymore. If you need composite image or thumbnail to be correct you need to update them yourself by updating `psd.canvas` or `psd.imageData` and `psd.imageResources.thumbnail` or  `psd.imageResources.thumbnailRaw` fields. Composite image data is not required for PSD file to be readble in Photoshop so leaving old version or removing it completely may be good option. Thumbnail is only necessary for file preview in programs like Adobe Bridge or File Explorer, if you don't need to support that you can skip thumbnail as well.
+
+This library also does NOT generate new layer canvas based on layer settings, so if you're changing any layer properties, that impact layer bitmap, you also need to update `layer.canvas` or `layer.imageData`. This includes: text layer properties, vector layer properties, smart object, etc. (this does not include layer blending options)
 
 ### Writing text layers
 

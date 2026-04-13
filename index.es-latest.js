@@ -1061,12 +1061,12 @@ const	zlibPakoFileName = (
 		'ag-psd' : {
 
 //* Source: https://github.com/Agamnentzar/ag-psd
-//* Builds: https://www.jsdelivr.com/package/npm/ag-psd?version=14.3.6
-//* Bundle: https://cdn.jsdelivr.net/npm/ag-psd@14.3.6/dist/bundle.js
+//* Builds: https://www.jsdelivr.com/package/npm/ag-psd?version=30.1.1
+//* Bundle: https://cdn.jsdelivr.net/npm/ag-psd@30.1.1/dist/bundle.js
 
 			'varName' : 'agPsd'
 		,	'dir' : LIB_FORMATS_DIR + 'psd/ag-psd/'
-		,	'files' : ['ag-psd-14.3.6-dist-bundle.js']	//* <- also works with PSB files
+		,	'files' : ['ag-psd-30.1.1-dist-bundle.js']	//* <- also works with PSB files
 		},
 
 		'psd.js' : {
