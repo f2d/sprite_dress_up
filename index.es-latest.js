@@ -8672,7 +8672,8 @@ async function loadORA(project) {
 //*	A clipping group must be always made explicitly as (alpha-)isolated folder if needed.
 
 		const	isClipped = (
-				getTruthyValue(oraNode.clipping)		//* <- non-standard, for testing
+				getTruthyValue(oraNode.alpha_preserve)		//* <- https://openraster.org/proposals/layer-alpha-preserve.html
+			||	getTruthyValue(oraNode.clipping)		//* <- non-standard, for testing
 			// ||	alphaMode === BLEND_MODE_CLIP			//* <- non-standard and incorrect
 			);
 
@@ -13235,7 +13236,8 @@ async function saveProject(project, flags) {
 				}
 
 				if (layer.isClipped) {
-					oraNode.clipping = 'group';
+					// oraNode.clipping = 'group';
+					oraNode.alpha_preserve = 'true';	//* <- https://openraster.org/proposals/layer-alpha-preserve.html
 				}
 
 				if (isAnyMask) {
