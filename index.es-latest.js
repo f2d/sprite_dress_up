@@ -13182,10 +13182,10 @@ async function saveProject(project, flags) {
 						: 'empty'
 					);
 				}
-			}
 
-			oraNode.x = x;
-			oraNode.y = y;
+				oraNode.x = x;
+				oraNode.y = y;
+			}
 
 			if (
 				saveOriginalData
