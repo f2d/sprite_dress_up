@@ -363,7 +363,8 @@ input[type="file"]:disabled {
 .menu-list > details pre span,
 .menu-list > details .list,
 .menu-list > details .button-text {
-	display: inline-flex;	/* <- (TODO) does not fill parent table-cell height */
+	/* display: inline-flex;   <- BAD: eats spacing between [example params nested in <spans>] */
+	display: inline-block;	/* <- (TODO) does not fill parent table-cell height */
 }
 .menu-list > details pre > :not(.value),
 .menu-list > details code > :not(.value),
