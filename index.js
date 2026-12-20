@@ -42,7 +42,14 @@ var	filePaths = Array.prototype.slice.call(arguments);
 var USE_ES5_JS;
 
 loadScriptOrFallback(
-	'index.es-latest.js'
+	'lib/util/aux_functions.js'
+,	'lib/util/ui_functions.js'
+,	'lib/util/project_loading.js'
+,	'lib/util/project_rendering.js'
+,	'lib/util/config_defaults.js'
+,	'lib/util/config_internal.js'
+,	'lib/util/ui_init.js'
+// ,	'index.es-latest.js'
 // ,	'lib/util/regenerator-runtime-0.13.7/runtime.js'
 // ,	'index.es5.js'
 );

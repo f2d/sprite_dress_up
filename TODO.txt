@@ -1,0 +1,49 @@
+﻿
+//* TODO ---------------------- UI, menu: -------------------------------------
+//* TODO: consistent UI colors (what blue, yellow, white, etc. means across the whole page).
+//* TODO: checkbox/selectbox to sync clicked/all option/export actions in selected project onto all opened projects, where possible.
+//* TODO: find zoom/scale of the screen/page before regenerating thumbnails.
+//* TODO: options menu: add/remove/copy/edit colors and outlines, or all list(s), maybe in textarea.
+//* TODO: options menu: buttons to show all or only relevant select boxes, global and per type header (parts, colors, etc).
+//* TODO: <select multiple> <optgroup> <option>?</option> </optgroup> </select>.
+
+//* TODO ---------------------- params: ---------------------------------------
+//* TODO: keep all layer-name parameters single-word, if possible.
+//* TODO: zoom format in filenames: [x1, x1.00, x100%].
+//* TODO: outline: more methods.
+//* TODO: wireframe rendering.
+//* TODO: multiselect?
+//* TODO: colors: fix empty folders like "listname [colors batch]" and "listname [colors] / name".
+//* TODO: colors: add "name1,2,3,etc[gradient-map=N/N%=rgb-N-N-N/N%=next+rgb-N-N-N/avg|max|min|rgb]" to interpolate between selected given color values in given name order using given source RGB (or avg/max/min of them). If too many gradient points (number of names > 2 + number points), ignore leftover points. If too many names, distribute undefined points evenly in the last (top?) stretch of gradient. Autosort points by %value. Color value after percent may be used to insert given color value or calculate value dependent on next/previous point (cycle in passes until all are defined). 0/100% may be used for defining colors; use names for omitted. If no usable color names, do nothing.
+
+//* TODO ---------------------- rendering: ------------------------------------
+//* TODO: collage: fix stuck rendering of oversized collage.
+//* TODO: collage: arrange joined images without using DOM, to avoid currently visible images moving to hidden container when saving collage.
+//* TODO: clipping: fix hiding of clipping group with skipped/invisible/empty base layer.
+//* TODO: blending: maybe skip creating base data copy, unless necessary (for transition back in passthrough folders).
+//* TODO: blending: arithmetic emulation of all operations, not native to JS.
+//* TODO: blending: arithmetic emulation of all operations in 16/32-bit (float?) until final result; optional with checkbox/selectbox.
+//* TODO: blending: keep layer images as PNGs, create arrays for high-precision blending on demand, discard arrays when HQ mode is disabled.
+//* TODO: encode: set RGB of zero-alpha pixels to average of all non-zero-alpha neighbour RGB values, ignoring alpha.
+//* TODO: compose: for files without merged image data - render ignoring options, but respecting layer visibility properties. Or buttons to show embedded and/or rendered image regardless of options. Or add this as top-most option for any project, with or without options.
+//* TODO: batch: to avoid bruteforcing global cross-products, build a tree-graph of selectable option dependency forks when loading a project. Make a graph from each separated root, but include unconditional [no-render] paths into each tree for color collections, etc.
+
+//* TODO ---------------------- export: ---------------------------------------
+//* TODO: save opened project as JSON (maybe name it BRA, Base64Raster, to open in JS drawpads).
+//* TODO: save opened project as SVG (probably more complicated, but widespread).
+//* TODO: save opened project as PSD (and PSB). Try https://github.com/Agamnentzar/ag-psd
+//* TODO: save opened project as QRA/ORQ/QOJ (ORA with QOI instead of PNG, and maybe JSON instead of XML)?
+//* TODO: save images: QOI, via asm.js? https://phoboslab.org/log/2021/11/qoi-fast-lossless-image-compression
+//* TODO: save images: WebP, JPEG XL. https://bugs.chromium.org/p/chromium/issues/detail?id=170565#c77 - toDataURL/toBlob quality 1.0 = lossless.
+//* TODO: make exported project files identically reproducible, if possible. Now works as long as source file, its mod.date and result layer tree are the same.
+//* TODO: compatible PSD -> ORA layer mode/structure conversions; on load/save/both?
+
+//* TODO ---------------------- other: ----------------------------------------
+//* TODO: fix stuck loading of ORA with big PNGs while optimizing them all by UPNG.js.
+//* TODO: fix stuck loading of PSD after failed PSB.
+//* TODO: lazy-loading images (layers, merged, thumbnail) with ag-psd (seems impossible without reparsing whole file again).
+//* TODO: don't add custom properties to objects of built-in types, if possible.
+//* TODO: global job list for WIP cancelling instead of spaghetti-coded flag checks.
+//* TODO: split JS files in a way that lets older browsers to use parts they can parse and execute (only show menu, or only load ORA, etc.).
+//* TODO: split JS functionality into modules to reuse with drawpad, etc.
+//* TODO: whole config in JSON-format?
