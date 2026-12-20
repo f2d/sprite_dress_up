@@ -16498,7 +16498,16 @@ const	menuHTMLpartsOrder = [
 
 const	aboutLinks = [
 		{
-			'content' : getLocalizedHTML('about_notes'),
+			'content' : getLocalizedHTML(
+				'about_notes'
+			,	Object.keys(fileTypesByKeys).sort().join(', ')
+			,	'<details>'
+			+		'<summary>'
+			+		getLocalizedHTML('about_summary')
+			+		'</summary>'
+			+		getLocalizedHTML('about_details')
+			+	'</details>'
+			),
 		}, {
 			// 'pretext' : '<hr>',
 			'header' : getLocalizedHTML('about_source'),
