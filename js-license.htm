@@ -10,9 +10,18 @@
 			background-color: #bbbbbb;
 			padding: 1em;
 		}
+		td:not(:last-child) {
+			white-space: nowrap;
+		}
 		td {
 			background-color: #f5f5f5;
 			padding: 1em;
+		}
+		tr:hover td {
+			background-color: #ffffff;
+		}
+		a:hover {
+			color: #ff8c00;
 		}
 	</style>
 </head>
@@ -45,38 +54,51 @@
 		<tr>
 			<td>
 				<a href="lib/formats/ora/ora_js/ora-blending-worker.js">ora-blending-worker.js</a>,<br>
-				<a href="lib/formats/ora/ora_js/ora-blending.js">ora-blending.js</a>,<br>
-				<a href="lib/formats/ora/ora_js/ora.js">ora.js</a>
+				<a href="lib/formats/ora/ora_js/ora-blending.js">ora-blending.js</a>
 			</td>
 			<td><a href="lib/formats/ora/ora_js/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Heavily modified here, original source:
+				Unmodified from source: 2013-08-20 version of
 				<a href="https://github.com/zsgalusz/ora.js">https://github.com/zsgalusz/ora.js</a>
 			</td>
 		</tr>
 		<tr>
-			<td><a href="lib/formats/png/UPNG/UPNG.js">UPNG.js</a></td>
+			<td><a href="lib/formats/ora/ora_js/ora.js">ora.js</a></td>
+			<td><a href="lib/formats/ora/ora_js/LICENSE.txt">MIT (Expat License)</a></td>
+			<td>
+				Heavily modified here, original source: 2013-08-20 version of
+				<a href="https://github.com/zsgalusz/ora.js">https://github.com/zsgalusz/ora.js</a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="lib/formats/png/UPNG/UPNG.js">UPNG.js</a>
+			+	<a href="lib/formats/png/UPNG/UPNG.min.js">minified</a>
+			</td>
 			<td><a href="lib/formats/png/UPNG/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Lightly modified here, original source:
+				Lightly modified here, original source: 2023-07-22 version of
 				<a href="https://github.com/photopea/UPNG.js">https://github.com/photopea/UPNG.js</a>
 			</td>
 		</tr>
 		<tr>
-			<td><a href="lib/formats/zlib/UZIP/UZIP.js">UZIP.js</a></td>
+			<td>
+				<a href="lib/formats/zlib/UZIP/UZIP.js">UZIP.js</a>
+			+	<a href="lib/formats/zlib/UZIP/UZIP.min.js">minified</a>
+			</td>
 			<td><a href="lib/formats/zlib/UZIP/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Unmodified from source:
+				Unmodified from source: 2026-04-09 version of
 				<a href="https://github.com/photopea/UZIP.js">https://github.com/photopea/UZIP.js</a>
 			</td>
 		</tr>
 		<tr>
-			<td>
-				<a href="lib/formats/zlib/pako/v3.0.3/pako.umd.min.js">pako.umd.min.js</a>
-			</td>
+			<td><a href="lib/formats/zlib/pako/v3.0.3/pako.umd.min.js">pako.umd.min.js</a> (minified only)</td>
 			<td><a href="lib/formats/zlib/pako/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Unmodified from source:
+				Unmodified from source: 2026-10-26 version 3.0.3
+				<a href="https://unpkg.com/pako@3.0.3/dist/browser/pako.umd.min.js">unpkg.com build</a>
+				of
 				<a href="https://github.com/nodeca/pako">https://github.com/nodeca/pako</a>
 			</td>
 		</tr>
@@ -84,8 +106,8 @@
 			<td><a href="lib/formats/psd/ag-psd/ag-psd-34.2.8-dist-bundle.js">ag-psd</a></td>
 			<td><a href="lib/formats/psd/ag-psd/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Unmodified from source:
-				<a href="https://cdn.jsdelivr.net/npm/ag-psd@34.2.8/dist/bundle.js">build</a>
+				Unmodified from source: 2026-12-17 version 34.2.8
+				<a href="https://cdn.jsdelivr.net/npm/ag-psd@34.2.8/dist/bundle.js">jsdelivr.net build</a>
 				of
 				<a href="https://github.com/Agamnentzar/ag-psd">https://github.com/Agamnentzar/ag-psd</a>
 			</td>
@@ -94,8 +116,8 @@
 			<td><a href="lib/formats/psd/psd_js/psd.js_build_by_rtf-const_2018-12-11/psd.js">psd.js</a></td>
 			<td><a href="lib/formats/psd/psd_js/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Lightly modified here, original source:
-				<a href="https://github.com/meltingice/psd.js/issues/154#issuecomment-446279652">build</a>
+				Lightly modified here, original source: 2018-12-11
+				<a href="https://github.com/meltingice/psd.js/issues/154#issuecomment-446279652">user build</a>
 				of
 				<a href="https://github.com/meltingice/psd.js">https://github.com/meltingice/psd.js</a>
 			</td>
@@ -104,7 +126,7 @@
 			<td><a href="lib/formats/psd/psd_js/psd.js_fork_by_imcuttle_2018-09-19/psd.browser.js">psd.browser.js</a></td>
 			<td><a href="lib/formats/psd/psd_js/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Lightly modified here, original source:
+				Lightly modified here, original source: 2018-09-19 version of
 				<a href="https://github.com/imcuttle/psd.js">https://github.com/imcuttle/psd.js</a>
 			</td>
 		</tr>
@@ -112,30 +134,55 @@
 			<td><a href="lib/formats/qoi/qoi-ci/qoi-ci-1.1.1-mod-rgba-order.js">QOI.js</a></td>
 			<td><a href="lib/formats/qoi/qoi-ci/LICENSE.txt">MIT (Expat License)</a></td>
 			<td>
-				Lightly modified here, original source:
+				Lightly modified here, original source: 2022-04-11 version 1.1.1 of
 				<a href="https://github.com/pfusik/qoi-ci">https://github.com/pfusik/qoi-ci</a>
 			</td>
 		</tr>
 		<tr>
+			<td><a href="lib/formats/zip/zip_js/2017-09-24_version/zip-fs.js">zip-fs.js</a></td>
+			<td><a href="lib/formats/zip/zip_js/2017-09-24_version/LICENSE.txt">BSD-3-Clause license</a></td>
 			<td>
-				<a href="lib/formats/zip/zip_js/codecs-pako.js">codecs-pako.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/deflate.js">deflate.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/inflate.js">inflate.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/mime-types.js">mime-types.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/z-worker.js">z-worker.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/zip-ext.js">zip-ext.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/zip-fs.js">zip-fs.js</a>,<br>
-				<a href="lib/formats/zip/zip_js/zip.js">zip.js</a>
+				Lightly modified here, original source: 2017-09-24 version of
+				<a href="https://github.com/gildas-lormeau/zip.js">https://github.com/gildas-lormeau/zip.js</a>
 			</td>
-			<td><a href="lib/formats/zip/zip_js/LICENSE.txt">BSD-3-Clause license</a></td>
+		</tr>
+		<tr>
 			<td>
-				Lightly modified here, original source:
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/codecs-pako.js">codecs-pako.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/codecs-zlib-asm.js">codecs-zlib-asm.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/deflate.js">deflate.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/inflate.js">inflate.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/mime-types.js">mime-types.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/z-worker.js">z-worker.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/zip-ext.js">zip-ext.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2017-09-24_version/zip.js">zip.js</a>
+			</td>
+			<td><a href="lib/formats/zip/zip_js/2017-09-24_version/LICENSE.txt">BSD-3-Clause license</a></td>
+			<td>
+				Unmodified from source: 2017-09-24 version of
+				<a href="https://github.com/gildas-lormeau/zip.js">https://github.com/gildas-lormeau/zip.js</a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-fs-native.js">zip-fs-native.js</a>
+			+	<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-fs-native.min.js">minified</a>,<br>
+				<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-fs.js">zip-fs.js</a>
+			+	<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-module.wasm">wasm</a>
+			+	<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-fs.min.js">minified</a>,<br>
+				<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-web-worker-native.js">zip-web-worker-native.js</a>,<br>
+				<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-web-worker.js">zip-web-worker.js</a>
+			+	<a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/zip-module.wasm">wasm</a>
+			</td>
+			<td><a href="lib/formats/zip/zip_js/2026-12-20_version_2.28.0/LICENSE.txt">BSD-3-Clause license</a></td>
+			<td>
+				Unmodified from source: 2026-12-20 version 2.28.0 of
 				<a href="https://github.com/gildas-lormeau/zip.js">https://github.com/gildas-lormeau/zip.js</a>
 			</td>
 		</tr>
 	</table>
 	<p>
-		Table modified at 2026-12-21 01:01:22.
+		Table modified at 2026-12-23 01:33:33.
 	</p>
 </body>
 </html>
