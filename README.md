@@ -21,6 +21,7 @@ All work and settings live inside the browser memory.
 Using project files saved in a maximum compatibility mode is recommended.
 
 Recomposition functionality is already usable to some extent, but lacks support of a lot of advanced project file features (e.g. smart objects, text, vectors, procedural effects), and rendering quality is more of a proof-of-concept than production-ready.
+Should be fine unless advanced blending modes are used with large areas of subtle/smooth gradients, which would need to keep more bits per pixel throughout rendering for better precision of the final result.
 
 The application page does not preload all its program libraries at start, but adds them on demand, e.g. PSD file parser is loaded when a PSD file is first opened.
 So a network disconnect may prevent it from working when the page is opened from server.
@@ -146,7 +147,7 @@ ORA file codec:
 * Original version can work here, but with many limitations.
 
 PSD and PSB file codec:
-* Unmodified [build](https://cdn.jsdelivr.net/npm/ag-psd@14.3.6/dist/bundle.js) of [ag-psd](https://github.com/Agamnentzar/ag-psd).
+* Unmodified [build](https://www.jsdelivr.com/package/npm/ag-psd) of [ag-psd](https://github.com/Agamnentzar/ag-psd).
 
 Fallback PSD file codec:
 * Lightly modified [build of psd.js](https://github.com/meltingice/psd.js/issues/154#issuecomment-446279652), should be backward compatible.
@@ -162,8 +163,10 @@ QOI file codec:
 * Lightly modified QOI.js from [qoi-ci](https://github.com/pfusik/qoi-ci). Encoding and decoding were patched here for JS ImageData RGBA order and tested to match.
 
 ZIP file codec:
-* Lightly modified version of [zip.js](https://github.com/gildas-lormeau/zip.js) from [ora.js](https://github.com/zsgalusz/ora.js), 2013, should be backward compatible with that, but probably not with later original versions.
-* Unmodified [pako](https://github.com/nodeca/pako) works here too.
+* Lightly modified [zip.js](https://github.com/gildas-lormeau/zip.js) before version 2 for older browsers.
+* Original versions can work here, including 2013 version from [ora.js](https://github.com/zsgalusz/ora.js), but their zip-fs may not save last-modified dates inside a zip file.
+* Unmodified [zip.js](https://github.com/gildas-lormeau/zip.js) version 2+ for latest browsers.
+* Unmodified [pako](https://github.com/nodeca/pako) works here too, optionally.
 * Unmodified [zlib-asm](https://github.com/ukyo/zlib-asm). Versions above 0.2.2 do not work here.
 
 Each library folder contains its respective license file.
